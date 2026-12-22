@@ -1,5 +1,5 @@
 <?php
-echo 'Current PHP version: ' . phpversion();die;
+// echo 'Current PHP version: ' . phpversion();die;
 
 /*
  *---------------------------------------------------------------

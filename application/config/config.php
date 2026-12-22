@@ -22,7 +22,7 @@ if(ENVIRONMENT=="development")
     $config['base_url']	= "https://".$_SERVER['HTTP_HOST'];
     if(!strpos($config['base_url']	, ".dev"))
     {
-        $config['base_url']	= "https://localhost/website";
+        $config['base_url']	= "https://localhost/classicjourneys";
     }
 }
 elseif(ENVIRONMENT=="testing"){
@@ -31,7 +31,7 @@ elseif(ENVIRONMENT=="testing"){
 }
 elseif(ENVIRONMENT=="production"){
     $config['base_url']	= "https://".str_replace("https://", "", $_SERVER['HTTP_HOST']);
-    $config['base_url']	.= "/website";
+    $config['base_url']	.= "/classicjourneys";
 }
 else
 {

@@ -68,7 +68,7 @@ if(ENVIRONMENT=='development'){
     $host = 'localhost';
     $username = 'root';
     $password = '';
-    $database = 'website';
+    $database = 'classicjourneys';
     $debug = TRUE;
 }
 // Demo
