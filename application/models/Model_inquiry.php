@@ -75,6 +75,28 @@ class Model_inquiry extends MY_Model {
                 'rules'   => 'required|strtolower|trim|htmlentities|is_unique['.$this->_table.'.'.$this->_field_prefix.'fullname]'
             ),
 
+            'inquiry_phone'  => array(
+                'table'   => $this->_table,
+                'name'   => 'inquiry_phone',
+                'label'   => 'Service',
+                'type'   => 'text',
+                'attributes'   => array(),
+                'js_rules'   => 'required',
+                'rules'   => 'required|strtolower|trim|htmlentities'
+            ),
+
+            
+
+            'inquiry_destination'  => array(
+                'table'   => $this->_table,
+                'name'   => 'inquiry_destination',
+                'label'   => 'Service',
+                'type'   => 'text',
+                'attributes'   => array(),
+                'js_rules'   => 'required',
+                'rules'   => 'required|strtolower|trim|htmlentities'
+            ),
+
             'inquiry_service'  => array(
                 'table'   => $this->_table,
                 'name'   => 'inquiry_service',

@@ -127,38 +127,61 @@
               <p>Tell us a little about your trip. We’ll receive your enquiry by email and get back to you with the next steps.</p>
               <div class="contact-quick"><i data-lucide="clock-3" aria-hidden="true"></i><span><strong>Quick, personal response</strong>Directly from our Karachi team</span></div>
            </div>
+           
            <form class="trip-form" id="trip-form" action="https://formsubmit.co/classicjourneys.pk@gmail.com" method="post" data-email-endpoint="https://formsubmit.co/ajax/classicjourneys.pk@gmail.com" aria-describedby="form-note form-status">
               <input type="hidden" name="_subject" value="New trip enquiry | Classic Journeys">
               <input type="hidden" name="_template" value="table">
               <input type="hidden" name="selected_package" id="selected-package" value="">
+
               <div class="package-selection" id="package-selection" hidden>
                  <div><span>Your selected package</span><strong id="selected-package-label"></strong></div>
                  <button type="button" id="clear-package" aria-label="Remove selected package">Remove</button>
               </div>
-              <div class="form-honeypot" aria-hidden="true"><label for="company-website">Leave this field empty</label><input id="company-website" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
-              <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="e.g. Ayesha Khan" required></div>
-              <div class="form-row">
-                 <div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></div>
-                 <div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="e.g. +92 300 1234567"></div>
+
+              <div class="form-honeypot" aria-hidden="true">
+                 <label for="company-website">Leave this field empty</label>
+                 <input id="company-website" type="text" name="_honey" tabindex="-1" autocomplete="off">
               </div>
-              <div class="field"><label for="destination">Destination</label><input id="destination" name="destination" type="text" maxlength="160" placeholder="Where are you thinking?" required></div>
-              <div class="form-row">
-                 <div class="field"><label for="date">Travel date</label><input id="date" name="date" type="date"></div>
-                 <div class="field"><label for="travellers">Travellers</label><select id="travellers" name="travellers">
-                       <option>1 traveller</option>
-                       <option selected>2 travellers</option>
-                       <option>3 travellers</option>
-                       <option>4 travellers</option>
-                       <option>5+ travellers</option>
-                    </select></div>
+
+              <div class="field">
+                 <label for="name">Full Name</label>
+                 <input id="name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="e.g. Ayesha Khan">
               </div>
-              <div class="field"><label for="service">Service</label><select id="service" name="service">
+
+              <div class="form-row">
+                 <div class="field">
+                    <label for="email">Your Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
+                 </div>
+                 <div class="field">
+                    <label for="phone">Phone Number</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="e.g. +92 300 1234567">
+                 </div>
+              </div>
+
+              <div class="field">
+                 <label for="date">Travel date</label>
+                 <input id="date" name="date" type="text" placeholder="Expected travel date">
+              </div>
+
+              <div class="field">
+                 <label for="travellers">Travellers</label>
+                 <input id="travellers" name="travellers" type="text" maxlength="160" placeholder="How many people are traveling?">
+              </div>
+
+              <div class="field">
+                 <label for="destination">Destination</label>
+                 <input id="destination" name="destination" type="text" maxlength="160" placeholder="Where are you thinking?">
+              </div>
+
+              <!-- <div class="field"><label for="service">Service</label><select id="service" name="service">
                     <option>Complete trip planning</option>
                     <option>Flights</option>
                     <option>Hotels</option>
                     <option>Transfers</option>
                     <option>Visa assistance</option>
-                 </select></div>
+                 </select>
+               </div> -->
               <div class="field"><label for="notes">What can we help with?</label><textarea id="notes" name="notes" rows="3" maxlength="3000" placeholder="Flights, hotel, visa, or the complete trip..."></textarea></div>
               <button class="button form-submit" type="submit"><span data-submit-label>Send enquiry</span><i data-lucide="mail" aria-hidden="true"></i></button>
               <p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
@@ -182,33 +205,34 @@
      </section>
   </main>
 
-  <!-- <section class="contactus secPadding">
-   <div class="container">
-      <div class="row">
-         <div class="col-lg-6 col-md-8">
-            <div class="contact-form wow fadeInLeft" style="visibility: visible; animation-name: fadeInLeft;">
-               <form method="POST" id="contact_us" action="javascript:;">
-                  <div class="input-type">
-                     <input type="text" id="fullname" name="inquiry_fullname" placeholder="Name">
-                  </div>
+  <section class="contactus secPadding">
+     <div class="container">
+        <div class="row">
+           <div class="col-lg-6 col-md-8">
+              <div class="contact-form wow fadeInLeft" style="visibility: visible; animation-name: fadeInLeft;">
+               
+                 <form method="POST" id="contact_us" action="javascript:;"> 
+                    <div class="input-type">
+                       <input type="text" id="fullname" name="inquiry_fullname" placeholder="Name">
+                    </div>
 
-                  <div class="input-type">
-                     <input type="email" id="email" name="inquiry_email" placeholder="Email">
-                  </div>
+                    <div class="input-type">
+                       <input type="email" id="email" name="inquiry_email" placeholder="Email">
+                    </div> 
 
-                  <div class="input-type">
-                     <textarea id="about" name="inquiry_about" cols="20" rows="5" placeholder="message"></textarea>
-                  </div>
+                    <div class="input-type">
+                       <textarea id="about" name="inquiry_about" cols="20" rows="5" placeholder="message"></textarea>
+                    </div>
 
-                  <button type="submit" class="btn-1">Send Now</button>
-               </form>
+                    <button type="submit" class="btn-1">Send Now</button>
+                 </form>
 
-               <h2>Contact Us</h2>
-            </div>
-         </div>
-      </div>
-   </div>
-</section> -->
+                 <h2>Contact Us</h2>
+              </div>
+           </div>
+        </div>
+     </div>
+  </section>
 
   <script>
      $(document).ready(function() {
@@ -262,5 +286,3 @@
         });
      });
   </script>
-
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
