@@ -333,7 +333,7 @@ INSERT INTO `fb_config` (`config_id`, `config_variable`, `config_value`, `config
 (111, 'apple_store', 'apple_store', 'admin', 2),
 (121, 'google_play', 'google_play', 'admin', 2),
 (123, 'stripe_publishable_key', 'pk_test_51Npz8pLZBgZHlWEXr6NZIW6UnueuXWeCBn1ApD05b8Cu5LBquigpNmjrmyEBzHfsnY3fy2PGSBVSjOgaBm95CWmQ00q6yUekOy', 'admin', 1),
-(124, 'stripe_secret_key', 'sk_test_51Npz8pLZBgZHlWEXU1wGx5v33CN9LcHlyI9ABXZ4g8Scn4Sf4PFChsUNU7bMtv3tg47BEkXNKmTIQ9YCIc9WCCZb00B6YWgBSr', 'admin', 1),
+(124, 'stripe_secret_key', 'asd', 'admin', 1),
 (125, 'authorize_transaction_key', '4667cpQwmU44cmXb#', 'admin', 2),
 (126, 'authorize_login_id', '659g8FxEFq', 'admin', 2),
 (127, 'merchant', 'stripe', 'admin', 1),
