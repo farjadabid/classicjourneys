@@ -241,6 +241,7 @@ class MY_Controller extends MY_Controller_Admin
                     "jquery.min.js",
                     "wow.min.js",
                     "slick.min.js",
+                    "jquery-3.6.0.min.js",
                     "jquery.slicknav.min.js",
                     "jquery.fancybox.min.js",
                     "bootstrap.min.js",
@@ -251,6 +252,7 @@ class MY_Controller extends MY_Controller_Admin
                     "tkd_script.js",
                     "g-script.js",
                     "script.js",
+                    
                 );
 
                 //$this->register_plugins(array('fb'));

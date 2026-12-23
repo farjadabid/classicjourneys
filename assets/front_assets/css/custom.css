@@ -661,10 +661,37 @@ h3 {
 }
 
 .form-note {
-  text-align: center;
-  margin: 12px 0 0;
-  color: var(--muted);
-  font-size: 12px
+text-align: center;
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    margin: 16px 0px 0px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: rgb(46 114 84);
+    background: rgb(242 255 240);
+    border-color: rgb(57 205 43);
+}
+
+.form-note-error {
+    text-align: center;
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    margin: 16px 0px 0px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: rgb(185 52 52);
+    background: rgb(255 242 242);
+    border-color: rgb(205 57 57);
 }
 
 .contact-layout {

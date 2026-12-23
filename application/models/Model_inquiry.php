@@ -55,16 +55,6 @@ class Model_inquiry extends MY_Model {
                 'rules'   => 'trim'
             ),
 
-            'inquiry_email'  => array(
-                'table'   => $this->_table,
-                'name'   => 'inquiry_email',
-                'label'   => 'Email',
-                'type'   => 'text',
-                'attributes'   => array(),
-                'js_rules'   => 'required',
-                'rules'   => 'required|valid_email|strtolower|trim|htmlentities|is_unique['.$this->_table.'.'.$this->_field_prefix.'email]'
-            ),
-
             'inquiry_fullname'  => array(
                 'table'   => $this->_table,
                 'name'   => 'inquiry_fullname',
@@ -75,48 +65,65 @@ class Model_inquiry extends MY_Model {
                 'rules'   => 'required|strtolower|trim|htmlentities|is_unique['.$this->_table.'.'.$this->_field_prefix.'fullname]'
             ),
 
+            'inquiry_email'  => array(
+                'table'   => $this->_table,
+                'name'   => 'inquiry_email',
+                'label'   => 'Email',
+                'type'   => 'text',
+                'attributes'   => array(),
+                'js_rules'   => 'required',
+                'rules'   => 'required|valid_email|strtolower|trim|htmlentities|is_unique['.$this->_table.'.'.$this->_field_prefix.'email]'
+            ),            
+
             'inquiry_phone'  => array(
                 'table'   => $this->_table,
                 'name'   => 'inquiry_phone',
-                'label'   => 'Service',
+                'label'   => 'Phone Number',
+                'type'   => 'text',
+                'attributes'   => array(),
+                'js_rules'   => 'required',
+                'rules'   => 'required|strtolower|trim|htmlentities'
+            ),
+            
+            'inquiry_travel_date'  => array(
+                'table'   => $this->_table,
+                'name'   => 'inquiry_travel_date',
+                'label'   => 'Travel Date',
                 'type'   => 'text',
                 'attributes'   => array(),
                 'js_rules'   => 'required',
                 'rules'   => 'required|strtolower|trim|htmlentities'
             ),
 
-            
+            'inquiry_travellers'  => array(
+                'table'   => $this->_table,
+                'name'   => 'inquiry_travellers',
+                'label'   => 'Travellers',
+                'type'   => 'text',
+                'attributes'   => array(),
+                'js_rules'   => 'required',
+                'rules'   => 'required|strtolower|trim|htmlentities'
+            ),
 
             'inquiry_destination'  => array(
                 'table'   => $this->_table,
                 'name'   => 'inquiry_destination',
-                'label'   => 'Service',
+                'label'   => 'Destination',
                 'type'   => 'text',
                 'attributes'   => array(),
                 'js_rules'   => 'required',
                 'rules'   => 'required|strtolower|trim|htmlentities'
             ),
 
-            'inquiry_service'  => array(
+            'inquiry_message'  => array(
                 'table'   => $this->_table,
-                'name'   => 'inquiry_service',
-                'label'   => 'Service',
-                'type'   => 'text',
-                'attributes'   => array(),
-                'js_rules'   => 'required',
-                'rules'   => 'required|strtolower|trim|htmlentities'
-            ),
-
-            'inquiry_about'  => array(
-                'table'   => $this->_table,
-                'name'   => 'inquiry_about',
+                'name'   => 'inquiry_message',
                 'label'   => 'Message',
                 'type'   => 'text',
                 'attributes'   => array(),
                 'js_rules'   => 'required',
-                'rules'   => 'required|strtolower|trim|htmlentities|'
-            ),
-            
+                'rules'   => 'required|strtolower|trim|htmlentities'
+            ),    
 
             'inquiry_status'  => array(
                 'table'   => $this->_table,

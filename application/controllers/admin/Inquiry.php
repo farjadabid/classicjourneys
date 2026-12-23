@@ -22,13 +22,13 @@ class Inquiry extends MY_Controller {
         $this->dt_params['dt_headings'] = "inquiry_id,inquiry_email,inquiry_status";
         $this->dt_params['searchable'] = array("inquiry_email","inquiry_status");
         $this->dt_params['action'] = array(
-            "hide_add_button" => true ,
+            "hide_add_button" => false ,
             "hide_upload_button" => true ,
             "hide" => false ,
             "show_delete" => true ,
-            "show_edit" => false ,
+            "show_edit" => true ,
             "order_field" => false ,
-            "show_view" => true ,
+            "show_view" => false ,
             "extra" => array() ,
         );
 

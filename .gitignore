@@ -13,8 +13,8 @@ application/logs/
 
 /application/controllers/admin/Upload_backup
 /application/controllers/admin/Upload.php
-# /db/data_keeper-backup-13-jan.sql
-# /live_db/db.sql
+/db/data_keeper-backup-13-jan.sql
+/live_db/db.sql
 
-# *.sql
+*.sql
 portal.zip
