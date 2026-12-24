@@ -200,6 +200,7 @@
 
             <button class="button form-submit" type="submit">
                <span data-submit-label>Send Inquiry</span>
+               <span class="submit-spinner" aria-hidden="true"></span>
                <i data-lucide="mail" aria-hidden="true"></i>
             </button>
 
@@ -293,7 +294,7 @@
          var inquiry_email = $("#inquiry_email").val();
          var inquiry_message = $("#inquiry_message").val();
 
-         // console.log(firstname);
+         // console.log(firstname);s
          if (inquiry_fullname == '') {
             AdminToastr.error("Name Required");
             return false;
@@ -306,6 +307,12 @@
          } else if (inquiry_fullname != '' && inquiry_email != '' && inquiry_message != '') {
 
             var formData = $('#trip-form').serialize();
+            var $submitButton = $('#trip-form button[type="submit"]');
+            var $submitLabel = $submitButton.find('[data-submit-label]');
+            var originalLabel = $submitLabel.text();
+
+            $submitButton.prop('disabled', true).attr('aria-busy', 'true').addClass('is-loading');
+            $submitLabel.text('Sending...');
 
             $.ajax({
                method: 'POST',
@@ -335,6 +342,11 @@
                      // location.reload();
                   }, 1000);
                }
+            }).fail(function() {
+               AdminToastr.error('Unable to send inquiry. Please try again.', 'Error');
+            }).always(function() {
+               $submitButton.prop('disabled', false).removeAttr('aria-busy').removeClass('is-loading');
+               $submitLabel.text(originalLabel);
             });
          }
       });
