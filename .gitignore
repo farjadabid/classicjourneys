@@ -1,6 +1,6 @@
 application/logs/
 .vscode/
-.htaccess
+# .htaccess
 assets/
 .git/
 

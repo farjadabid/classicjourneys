@@ -16,20 +16,16 @@ class Home extends MY_Controller {
 	public function index()
     {
         // global $config;
-        $data['meta_dat']['title'] = 'Home | Could U Tell';
+        $data['meta_dat']['title'] = 'Classic Journeys';
         $data['banner'] = $this->model_banner->find_by_pk(1);
         $data['cms_welcome'] = $this->model_cms_page->find_by_pk(1);
         $data['cms_image_slider'] = $this->model_cms_page->find_by_pk(2);
 
         $this->load_view("index", $data);
-    }
-
-   
-
-    
+    }    
 
     public function about(){
-        $data['meta_dat']['title'] = 'About | Could U Tell';
+        // $data['meta_dat']['title'] = 'About | Could U Tell';
 
         $data['banner'] = $this->model_banner->find_by_pk(2);
         $data['cms_about'] = $this->model_cms_page->find_by_pk(3);
