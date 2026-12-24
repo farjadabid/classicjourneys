@@ -65,29 +65,148 @@ class Home extends MY_Controller {
         $data['cms_policies'] = $this->model_cms_page->find_by_pk(6);
         $this->load_view('privacy_policy',$data);
     }
-    public function inquirySubmit(){
+
+    // public function inquirySubmit(){
     
     
-        $formData = $_POST;
-        // debug($_POST,1);
-        $inserted_id = $this->model_inquiry->insert_record($formData);
+    //     $formData = $_POST;
+    //     // debug($_POST,1);
+    //     $inserted_id = $this->model_inquiry->insert_record($formData);
     
-        if($inserted_id){
+    //     if($inserted_id){
     
-            $param['status'] = 1;
-            $param['txt'] = "Form Submitted Sucessfully";
+    //         $param['status'] = 1;
+    //         $param['txt'] = "Form Submitted Sucessfully";
     
-        }else {
-            $param['status'] = 0;
-            $param['txt'] = "Form Not Submitted";
+    //     }else {
+    //         $param['status'] = 0;
+    //         $param['txt'] = "Form Not Submitted";
     
-        }
+    //     }
         
-        echo json_encode($param);
+    //     echo json_encode($param);
     
+    // }
+
+    public function inquirySubmit()
+{
+    $formData = $_POST;
+
+    // Validate the email before saving or sending anything
+    $email = filter_var(trim($formData['inquiry_email'] ?? ''), FILTER_VALIDATE_EMAIL);
+
+    if (!$email) {
+        echo json_encode(['status' => 0, 'txt' => 'Please enter a valid email address']);
+        return;
     }
 
-    
+    $formData['inquiry_email'] = $email;
+    $inserted_id = $this->model_inquiry->insert_record($formData);
+
+    // debug($formData['inquiry_email'],1);
+
+    if ($inserted_id) {
+        $this->sendInquiryEmails($formData);
+
+        $param['status'] = 1;
+        $param['txt'] = "Form Submitted Successfully";
+    } else {
+        $param['status'] = 0;
+        $param['txt'] = "Form Not Submitted";
+    }
+
+    echo json_encode($param);
+}
+
+    public function sendInquiryEmails(array $data)
+    {
+        $adminEmail = getenv('SMTP_USERNAME') ?: 'classicjourneys.pk@gmail.com';
+
+        // 1. Notify the admin, listing all submitted fields
+        $rows = '';
+        foreach ($data as $field => $value) {
+            $value = is_array($value) ? implode(', ', $value) : $value;
+            $rows .= '<p><strong>' . htmlspecialchars(ucfirst($field)) . ':</strong> '
+                   . nl2br(htmlspecialchars($value)) . '</p>';
+        }
+
+        $adminSent = $this->sendMail(
+            $adminEmail,
+            'New Inquiry Submitted',
+            '<h3>A new inquiry has been submitted</h3>' . $rows,
+            $data['inquiry_email'] // admin can click Reply to answer the user
+        );
+
+        // // 2. Confirm to the user
+        $name = htmlspecialchars(substr($data['inquiry_fullname'] ?? 'there', 0, 50));
+
+        $confirmationSent = $this->sendMail(
+            $data['inquiry_email'],
+            'We have received your inquiry',
+            "<p>Hi {$name},</p>
+             <p>Thank you for contacting us. We have received your inquiry and will get back to you soon.</p>",
+            $adminEmail
+        );
+
+        return $adminSent && $confirmationSent;
+    }
+
+    private function sendMail($to, $subject, $body, $replyTo = null)
+    {
+        $smtpConfigPath = dirname(FCPATH) . DIRECTORY_SEPARATOR . 'smtp_config.php';
+        $smtpSettings = array();
+
+        if (is_file($smtpConfigPath)) {
+            $loadedSettings = include $smtpConfigPath;
+            if (!is_array($loadedSettings)) {
+                log_message('error', 'Inquiry email not sent: smtp_config.php must return an array.');
+                return false;
+            }
+            $smtpSettings = $loadedSettings;
+        }
+
+        $username = getenv('SMTP_USERNAME') ?: ($smtpSettings['username'] ?? '');
+        $password = getenv('SMTP_PASSWORD') ?: ($smtpSettings['password'] ?? '');
+
+        if (!$username || !$password) {
+            log_message('error', 'Inquiry email not sent: SMTP credentials are not configured.');
+            return false;
+        }
+
+        $this->load->library('email');
+
+        $config = array(
+            'protocol'    => 'smtp',
+            'smtp_host'   => getenv('SMTP_HOST') ?: ($smtpSettings['host'] ?? 'smtp.gmail.com'),
+            'smtp_port'   => (int) (getenv('SMTP_PORT') ?: ($smtpSettings['port'] ?? 587)),
+            'smtp_crypto' => getenv('SMTP_CRYPTO') ?: ($smtpSettings['crypto'] ?? 'tls'),
+            'smtp_user'   => $username,
+            'smtp_pass'   => $password,
+            'mailtype'    => 'html',
+            'charset'     => 'UTF-8',
+            'newline'     => "\r\n",
+            'crlf'        => "\r\n"
+        );
+
+        $this->email->initialize($config);
+        $this->email->clear(TRUE);
+        $this->email->from($username, 'Classic Journeys');
+        $this->email->to($to);
+
+        if ($replyTo) {
+            $this->email->reply_to($replyTo);
+        }
+
+        $this->email->subject($subject);
+        $this->email->message($body);
+
+        if ($this->email->send()) {
+            return true;
+        }
+
+        log_message('error', 'Mail failed: ' . $subject . ' to ' . $to . '. ' . $this->email->print_debugger(array('headers')));
+        return false;
+    }
     
     public function sitemap()
     {  
